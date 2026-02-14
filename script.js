@@ -28,13 +28,13 @@ document.addEventListener("DOMContentLoaded", function () {
     clearError(password, errorPass);
     clearError(termBox, errorTerms);
 
-    if (name.value == "") {
+    if (name.value.trim() == "") {
       errorMsg(name, errorUser, "Username is required");
       return;
     }
 
     const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (!emailPattern.test(email.value)) {
+    if (!emailPattern.test(email.value.trim())) {
       errorMsg(email, errorEmail, "Enter a valid email.");
       return;
     }
@@ -49,6 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
+    alert(`Thank you for registering, ${name.value}!`);
     const formExample = document.getElementById("signup-form");
     formExample.submit();
   });
@@ -79,10 +80,10 @@ function setBackground(e) {
   }
 }
 
-function errorMsg(field, error, message) {
+function errorMsg(element, error, message) {
   error.textContent = message;
   error.style.display = "block";
-  field.classList.add("error-border");
+  element.classList.add("error-border");
 }
 
 function clearError(field, error) {
